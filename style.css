@@ -1,0 +1,170 @@
+/* Simple styling for portfolio dashboard */
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  /* Use a very light background to give the app an airy, open feel */
+  background-color: #f7f9fc;
+  color: #2c3e50;
+  line-height: 1.6;
+}
+
+header {
+  /* Lighten the header and align with modern dashboard aesthetic */
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e5e5;
+  padding: 1.5rem 0;
+  color: #333333;
+  text-align: left;
+  font-weight: 700;
+  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+/* Adjust the main heading size to a moderate scale */
+header h1 {
+  font-size: 2rem;
+  margin: 0;
+  font-weight: 700;
+}
+
+main {
+  /* Increase padding and constrain width for readability */
+  padding: 3rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+footer {
+  margin-top: 3rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #95a5a6;
+}
+
+.card {
+  background-color: #ffffff;
+  border-radius: 10px;
+  border: 1px solid #e5e5e5;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+  /* Give cards more breathing space */
+  padding: 2.5rem;
+  margin-bottom: 2.5rem;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+#positions-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+}
+
+#positions-table th,
+#positions-table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid #f0f0f0;
+  text-align: center;
+}
+
+#positions-table th {
+  background-color: #f1f4f8;
+  font-weight: 600;
+}
+
+#positions-table tbody tr:nth-child(even) {
+  background-color: #f9fbfc;
+}
+
+input[type="number"] {
+  width: 90px;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid #dfe3e8;
+  border-radius: 4px;
+}
+
+.summary-grid {
+  display: flex;
+  /* Increase the gap between summary metrics for openness */
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+
+.summary-label {
+  display: block;
+  font-size: 0.85rem;
+  color: #888;
+}
+
+.summary-value {
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+.projection-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: flex-end;
+  margin-bottom: 1.5rem;
+}
+
+.projection-controls label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.85rem;
+}
+
+.projection-controls input,
+.projection-controls select {
+  margin-top: 0.25rem;
+  padding: 0.25rem;
+  min-width: 80px;
+}
+
+/* Style for date inputs in projection controls */
+.projection-controls input[type="date"] {
+  min-width: 130px;
+}
+
+/* Styles for the projection breakdown table */
+#projection-breakdown table {
+  width: 100%;
+  border-collapse: collapse;
+}
+#projection-breakdown th,
+#projection-breakdown td {
+  padding: 0.5rem;
+  border-bottom: 1px solid #f0f0f0;
+}
+#projection-breakdown th {
+  background-color: #f6f8fa;
+  font-weight: 600;
+}
+
+.chart-wrapper {
+  position: relative;
+  height: 350px;
+  width: 100%;
+}
+
+button {
+  padding: 0.6rem 1.5rem;
+  background-color: #0d6efd;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+button:hover {
+  background-color: #0b5ed7;
+}

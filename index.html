@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Tracker</title>
+  <!-- Include Chart.js for charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Investment Portfolio Dashboard</h1>
+  </header>
+  <main>
+    <!-- Summary metrics -->
+    <section id="summary" class="card">
+      <h2>Portfolio Summary</h2>
+      <div class="summary-grid">
+        <div>
+          <span class="summary-label">Total Cost</span>
+          <span id="total-cost" class="summary-value">$0.00</span>
+        </div>
+        <div>
+          <span class="summary-label">Total Equity</span>
+          <span id="total-equity" class="summary-value">$0.00</span>
+        </div>
+        <div>
+          <span class="summary-label">Total P&L</span>
+          <span id="total-pnl" class="summary-value">$0.00</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Table of positions -->
+    <section class="card">
+      <h2>Current Holdings</h2>
+      <table id="positions-table">
+        <thead>
+          <tr>
+            <th>Symbol</th>
+            <th>Category</th>
+            <th>Quantity</th>
+            <th>Current Price ($)</th>
+            <th>Cost Basis ($)</th>
+            <th>Equity ($)</th>
+            <th>P&L ($)</th>
+            <th>Return %</th>
+            <th>Daily Contribution<br>(shares)</th>
+            <th>Today's Contribution<br>(shares)</th>
+          </tr>
+        </thead>
+        <tbody id="positions-body">
+          <!-- Rows inserted by script.js -->
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Projection controls -->
+    <section class="card" id="projection-section">
+      <h2>Future Projections</h2>
+      <div class="projection-controls">
+        <label>
+          Years:
+          <select id="years-select">
+            <option value="2">2 years</option>
+            <option value="5">5 years</option>
+            <option value="10">10 years</option>
+            <option value="20">20 years</option>
+            <option value="30">30 years</option>
+          </select>
+        </label>
+        <!-- Custom start and end dates for projection -->
+        <label>
+          Start date:
+          <input type="date" id="start-date">
+        </label>
+        <label>
+          End date:
+          <input type="date" id="end-date">
+        </label>
+        <label>
+          Scenario:
+          <select id="scenario-select">
+            <option value="no">No contributions</option>
+            <option value="existing">Use existing schedule</option>
+            <option value="daily">Contribute every day</option>
+          </select>
+        </label>
+        <label>
+          Expected annual return &ndash; stocks (%):
+          <input type="number" id="expected-return-stock" value="7" step="0.1">
+        </label>
+        <label>
+          Expected annual return &ndash; crypto (%):
+          <input type="number" id="expected-return-crypto" value="10" step="0.1">
+        </label>
+        <button id="compute-projection">Compute Projection</button>
+      </div>
+      <div class="projection-results">
+        <p><strong>Future portfolio value:</strong> <span id="future-value">$0.00</span></p>
+      </div>
+      <div class="chart-wrapper">
+        <canvas id="projection-chart"></canvas>
+      </div>
+      <!-- Detailed breakdown of projected values per asset -->
+      <div id="projection-breakdown" style="overflow-x:auto; margin-top:1.5rem;"></div>
+    </section>
+
+    <!-- Current distribution chart -->
+    <section class="card" id="distribution-section">
+      <h2>Current Portfolio Distribution</h2>
+      <div class="chart-wrapper">
+        <canvas id="distribution-chart"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Data represents a snapshot in time. Prices can be updated manually above. Forecasts are for illustrative purposes only.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
